@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MindFlex - Register</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#832042", "surface-container": "#19191d",
+                        "on-error-container": "#ffd2c8", "outline-variant": "#48474b",
+                        "outline": "#767578", "primary-dim": "#de2b41",
+                        "tertiary-container": "#be90fd", "on-primary-fixed": "#000000",
+                        "on-background": "#fbf8fc", "error": "#ff7351",
+                        "tertiary": "#c9a1ff", "background": "#0e0e11",
+                        "surface": "#0e0e11", "primary": "#ff8d8e",
+                        "primary-fixed": "#ff7579", "surface-container-highest": "#25252a",
+                        "surface-bright": "#2c2c30", "surface-container-high": "#1f1f23",
+                        "surface-container-lowest": "#000000", "on-primary": "#640012",
+                        "surface-variant": "#25252a", "secondary": "#fe81a3",
+                        "primary-container": "#ff7579", "on-surface": "#fbf8fc",
+                        "on-error": "#450900", "tertiary-fixed": "#c79eff",
+                        "on-tertiary": "#45137f", "on-surface-variant": "#acaaae",
+                        "surface-container-low": "#131316",
+                    },
+                    fontFamily: { "headline": ["Space Grotesk"], "body": ["Manrope"], "label": ["Manrope"] },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { min-height: max(884px, 100dvh); }
+        .glass-input { background: rgba(37, 37, 42, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+        .bg-background {
+            background-color: #0e0e11 !important;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body min-h-screen flex items-center justify-center p-6">
+    <main class="w-full max-w-md space-y-8">
+        <div class="text-center">
+            <h1 class="font-headline text-4xl font-bold">Create your Neural Account</h1>
+            <p class="text-on-surface-variant mt-2">Sign up to track progress, save interests, and access quizzes.</p>
+        </div>
+
+        <div class="glass-card rounded-3xl border border-outline-variant/20 p-8 space-y-6 shadow-[0_30px_80px_rgba(0,0,0,0.3)]">
+            <div>
+                <label class="block text-xs uppercase tracking-[0.3em] text-on-surface-variant mb-2">Username</label>
+                <input id="username" class="w-full rounded-2xl border border-outline-variant/20 bg-surface-container-high px-4 py-4 text-on-surface outline-none" placeholder="Enter username" />
+            </div>
+            <div>
+                <label class="block text-xs uppercase tracking-[0.3em] text-on-surface-variant mb-2">Password</label>
+                <input id="password" type="password" class="w-full rounded-2xl border border-outline-variant/20 bg-surface-container-high px-4 py-4 text-on-surface outline-none" placeholder="Enter password" />
+            </div>
+            <button id="register-btn" class="w-full rounded-3xl bg-primary py-4 text-on-primary-fixed font-bold uppercase tracking-[0.2em]">Register</button>
+            <div class="text-center text-on-surface-variant text-sm">
+                Already have an account? <a href="login.html" class="text-primary">Login</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function register() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            if (!username || !password) {
+                alert('Provide both username and password.');
+                return;
+            }
+            const res = await fetch('/api/register', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                alert(data.error || 'Registration failed');
+                return;
+            }
+            localStorage.setItem('mf_user', data.user.username);
+            localStorage.setItem('mf_uid', data.user.id);
+            localStorage.setItem('mf_xp', data.user.xp);
+            localStorage.setItem('mf_level', data.user.level);
+            localStorage.setItem('mf_streak', data.user.streak);
+            localStorage.setItem('mf_joined', data.user.joined_at);
+            localStorage.setItem('mf_interests', JSON.stringify(data.user.interests || []));
+            window.location.href = 'interest.html';
+        }
+        document.getElementById('register-btn').addEventListener('click', register);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MindFlex - Choose Interests</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#832042", "surface-container": "#19191d",
+                        "on-error-container": "#ffd2c8", "outline-variant": "#48474b",
+                        "outline": "#767578", "primary-dim": "#de2b41",
+                        "tertiary-container": "#be90fd", "on-primary-fixed": "#000000",
+                        "on-background": "#fbf8fc", "error": "#ff7351",
+                        "tertiary": "#c9a1ff", "background": "#0e0e11",
+                        "surface": "#0e0e11", "primary": "#ff8d8e",
+                        "primary-fixed": "#ff7579", "surface-container-highest": "#25252a",
+                        "surface-bright": "#2c2c30", "surface-container-high": "#1f1f23",
+                        "surface-container-lowest": "#000000", "on-primary": "#640012",
+                        "surface-variant": "#25252a", "secondary": "#fe81a3",
+                        "primary-container": "#ff7579", "on-surface": "#fbf8fc",
+                        "on-error": "#450900", "tertiary-fixed": "#c79eff",
+                        "on-tertiary": "#45137f", "on-surface-variant": "#acaaae",
+                        "surface-container-low": "#131316",
+                    },
+                    fontFamily: { "headline": ["Space Grotesk"], "body": ["Manrope"], "label": ["Manrope"] },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { min-height: max(884px, 100dvh); }
+        .glass-card { background: rgba(37, 37, 42, 0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+
+        .bg-background {
+            background-color: #0e0e11 !important;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body min-h-screen">
+    <div class="fixed inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,77,105,0.18),transparent_40%),radial-gradient(circle_at_bottom_right,_rgba(150,111,255,0.15),transparent_30%)]"></div>
+    <main class="relative z-10 px-6 pt-24 pb-10 max-w-3xl mx-auto">
+        <header class="mb-8">
+            <p class="text-xs uppercase tracking-[0.3em] text-on-surface-variant">Neural Interests</p>
+            <h1 class="text-4xl font-headline font-bold tracking-tight mt-3">What topics fuel your mind?</h1>
+        </header>
+
+        <section class="glass-card rounded-3xl border border-outline-variant/20 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.3)] mb-8">
+            <p class="text-on-surface-variant mb-4">Pick at least one interest to personalize your quiz feed.</p>
+            <div id="topics-grid" class="grid grid-cols-2 gap-4"></div>
+        </section>
+
+        <div class="flex gap-4">
+            <button id="save-btn" class="flex-1 py-4 rounded-3xl bg-primary text-on-primary-fixed font-bold uppercase tracking-[0.2em]">Save Interests</button>
+            <button id="skip-btn" class="flex-1 py-4 rounded-3xl border border-outline-variant text-on-surface-variant uppercase tracking-[0.2em]">Skip</button>
+        </div>
+    </main>
+
+    <script>
+        const TOPICS = ['Puzzle', 'Math', 'Riddle', 'Memory', 'Logic', 'Lateral Thinking'];
+        const grid = document.getElementById('topics-grid');
+        const savedInterests = JSON.parse(localStorage.getItem('mf_interests') || '[]');
+
+        TOPICS.forEach(topic => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'rounded-3xl p-4 text-left border border-outline-variant/20 bg-surface-container-high hover:border-primary/30 transition';
+            card.innerHTML = `<div class="flex items-center justify-between"><span class="font-semibold">${topic}</span><span class="material-symbols-outlined text-primary">check_circle</span></div><p class="mt-2 text-xs text-on-surface-variant">${topic} training sessions</p>`;
+            card.addEventListener('click', () => {
+                if (card.classList.contains('selected')) {
+                    card.classList.remove('selected', 'border-primary', 'bg-primary/10');
+                } else {
+                    card.classList.add('selected', 'border-primary', 'bg-primary/10');
+                }
+            });
+            if (savedInterests.includes(topic)) card.classList.add('selected', 'border-primary', 'bg-primary/10');
+            grid.appendChild(card);
+        });
+
+        async function ensureAuth() {
+            try {
+                const res = await fetch('/api/me', { credentials: 'include' });
+                if (!res.ok) throw new Error('unauthorized');
+                return true;
+            } catch {
+                localStorage.clear();
+                window.location.href = 'login.html';
+                return false;
+            }
+        }
+
+        async function saveInterests() {
+            const selected = Array.from(grid.children)
+                .filter(card => card.classList.contains('selected'))
+                .map(card => card.querySelector('span').textContent.trim());
+            if (selected.length === 0) {
+                alert('Pick at least one interest.');
+                return;
+            }
+
+            const res = await fetch('/api/interests', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ interests: selected })
+            });
+
+            if (!res.ok) {
+                const data = await res.json();
+                alert(data.error || 'Unable to save interests');
+                return;
+            }
+
+            localStorage.setItem('mf_interests', JSON.stringify(selected));
+            window.location.href = 'home.html';
+        }
+
+        document.getElementById('save-btn').addEventListener('click', saveInterests);
+        document.getElementById('skip-btn').addEventListener('click', () => window.location.href = 'home.html');
+
+        ensureAuth();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MindFlex - Quiz</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-container": "#4e000c",
+                        "surface-container": "#19191d",
+                        "outline": "#767578",
+                        "on-primary": "#640012",
+                        "primary-dim": "#de2b41",
+                        "on-background": "#fbf8fc",
+                        "surface-container-high": "#1f1f23",
+                        "secondary": "#fe81a3",
+                        "tertiary": "#c9a1ff",
+                        "on-error": "#450900",
+                        "primary": "#ff8d8e",
+                        "surface-container-highest": "#25252a",
+                        "on-surface-variant": "#acaaae",
+                        "surface": "#0e0e11",
+                        "on-primary-fixed": "#000000",
+                        "on-surface": "#fbf8fc",
+                        "error": "#ff7351",
+                        "inverse-primary": "#be0c2e",
+                        "outline-variant": "#48474b",
+                        "surface-variant": "#25252a",
+                        "background": "#0e0e11",
+                        "primary-container": "#ff7579",
+                        "primary-fixed": "#ff7579",
+                        "surface-container-low": "#131316",
+                        "secondary-container": "#832042",
+                        "tertiary-container": "#be90fd",
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(37, 37, 42, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .neural-gradient {
+            background: linear-gradient(135deg, #ff8d8e 0%, #de2b41 100%);
+        }
+
+        .timer-ring {
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        .option-btn {
+            background: rgba(37, 37, 42, 0.5);
+            border: 1px solid rgba(72, 71, 75, 0.3);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(255, 141, 142, 0.08);
+            border-color: rgba(255, 141, 142, 0.4);
+            transform: translateX(6px);
+        }
+
+        .option-btn.correct {
+            background: rgba(34, 197, 94, 0.12);
+            border-color: rgba(34, 197, 94, 0.6);
+            transform: translateX(6px);
+        }
+
+        .option-btn.wrong {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.6);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-in {
+            animation: slideInRight 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes xpPop {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+
+            60% {
+                opacity: 1;
+                transform: translateY(-40px) scale(1.2);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-70px) scale(1);
+            }
+        }
+
+        .xp-pop {
+            animation: xpPop 1.2s ease forwards;
+        }
+
+        .progress-glow {
+            box-shadow: 0 0 12px rgba(222, 43, 65, 0.5);
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .scale-in {
+            animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes flamePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+                filter: brightness(1.3);
+            }
+        }
+
+        .flame-pulse {
+            animation: flamePulse 1.5s ease-in-out infinite;
+        }
+
+        .option-letter {
+            min-width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            background: rgba(72, 71, 75, 0.3);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            transition: all 0.25s;
+        }
+
+        .option-btn.correct .option-letter {
+            background: rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .hint-box {
+            background: rgba(201, 161, 255, 0.08);
+            border: 1px solid rgba(201, 161, 255, 0.2);
+        }
+
+        .bg-background {
+            background-color: #0e0e11 !important;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body selection:bg-primary/30 min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header
+        class="fixed top-0 w-full z-50 bg-neutral-900/40 backdrop-blur-xl shadow-[0px_24px_48px_rgba(0,0,0,0.4)] flex justify-between items-center px-6 h-16">
+        <button onclick="goBack()"
+            class="flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-colors">
+            <span
+                class="material-symbols-outlined cursor-pointer hover:bg-neutral-800/50 p-2 rounded-full transition-all">arrow_back</span>
+        </button>
+        <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5 bg-surface-container-high px-3 py-1.5 rounded-full">
+                <span class="text-orange-400 flame-pulse text-base">🔥</span>
+                <span id="streak-count" class="font-headline font-bold text-sm text-on-surface">0</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-surface-container-high px-3 py-1.5 rounded-full">
+                <span class="material-symbols-outlined text-primary text-base"
+                    style="font-variation-settings:'FILL' 1">bolt</span>
+                <span id="xp-display" class="font-headline font-bold text-sm text-primary">0 XP</span>
+            </div>
+        </div>
+        <h1 class="font-headline uppercase text-xl font-bold tracking-widest text-neutral-100">MINDFLEX</h1>
+    </header>
+
+    <!-- QUIZ SCREEN -->
+    <main id="quiz-screen" class="flex-1 pt-24 pb-36 px-6 max-w-2xl mx-auto w-full">
+        <div class="mb-6 flex items-center justify-between">
+            <div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full">
+                <span id="topic-icon" class="material-symbols-outlined text-primary text-base">psychology</span>
+                <span id="topic-label"
+                    class="font-label text-xs font-bold uppercase tracking-widest text-primary">Loading...</span>
+            </div>
+            <span id="question-counter" class="font-label text-xs text-on-surface-variant uppercase tracking-widest">Q 1
+                / 5</span>
+        </div>
+
+        <div class="mb-8 h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full neural-gradient rounded-full progress-glow transition-all duration-500"
+                style="width:0%"></div>
+        </div>
+
+        <div id="question-card"
+            class="glass-card rounded-xl p-6 mb-6 border border-outline-variant/20 relative overflow-hidden slide-in">
+            <div class="absolute top-4 right-4">
+                <svg width="48" height="48" viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(72,71,75,0.3)" stroke-width="3" />
+                    <circle id="timer-ring" class="timer-ring" cx="24" cy="24" r="20" fill="none" stroke="#ff8d8e"
+                        stroke-width="3" stroke-dasharray="125.66" stroke-dashoffset="0" stroke-linecap="round"
+                        transform="rotate(-90 24 24)" />
+                    <text id="timer-text" x="24" y="29" text-anchor="middle" fill="#fbf8fc" font-family="Space Grotesk"
+                        font-weight="700" font-size="13">20</text>
+                </svg>
+            </div>
+            <span id="difficulty-tag"
+                class="font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-3 block">Medium</span>
+            <p id="question-text" class="font-headline text-xl font-bold leading-snug pr-14 mb-2">Loading question...
+            </p>
+            <div id="hint-box" class="hint-box rounded-lg px-4 py-2.5 mt-4 hidden">
+                <p id="hint-text" class="text-xs text-tertiary font-medium">💡 Hint: ...</p>
+            </div>
+        </div>
+
+        <div id="options-container" class="space-y-3 mb-4"></div>
+
+        <button id="hint-btn" onclick="showHint()"
+            class="flex items-center gap-2 text-tertiary/70 hover:text-tertiary transition-colors text-sm font-label font-semibold mt-2 mx-auto">
+            <span class="material-symbols-outlined text-base">lightbulb</span>
+            Use Hint <span class="text-xs opacity-50">(-5 XP)</span>
+        </button>
+
+        <div id="feedback-banner" class="hidden mt-6 rounded-xl px-5 py-4 flex items-center gap-4 transition-all">
+            <span id="feedback-icon" class="material-symbols-outlined text-2xl"
+                style="font-variation-settings:'FILL' 1">check_circle</span>
+            <div>
+                <p id="feedback-title" class="font-headline font-bold text-base">Correct!</p>
+                <p id="feedback-desc" class="text-sm opacity-80 mt-0.5">Great reasoning.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- RESULT SCREEN -->
+    <div id="result-screen"
+        class="hidden fixed inset-0 bg-background z-50 flex items-center justify-center p-6 overflow-y-auto">
+        <div
+            class="fixed top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary/8 rounded-full blur-[120px] pointer-events-none">
+        </div>
+        <div
+            class="fixed bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-tertiary/8 rounded-full blur-[100px] pointer-events-none">
+        </div>
+        <div class="max-w-md w-full scale-in">
+            <div class="text-center mb-8">
+                <div id="result-emoji" class="text-7xl mb-4">🏆</div>
+                <h2 id="result-title" class="font-headline text-3xl font-bold mb-2">Neural Mastery!</h2>
+                <p id="result-subtitle" class="text-on-surface-variant text-sm">Your brain is firing on all cylinders.
+                </p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="glass-card rounded-xl p-4 text-center border border-outline-variant/20">
+                    <span id="result-score" class="font-headline text-2xl font-black text-primary block">0/5</span>
+                    <span
+                        class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1 block">Score</span>
+                </div>
+                <div class="glass-card rounded-xl p-4 text-center border border-outline-variant/20">
+                    <span id="result-xp" class="font-headline text-2xl font-black text-primary block">0 XP</span>
+                    <span
+                        class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1 block">Earned</span>
+                </div>
+                <div class="glass-card rounded-xl p-4 text-center border border-outline-variant/20">
+                    <span id="result-streak" class="font-headline text-2xl font-black text-orange-400 block">🔥 0</span>
+                    <span
+                        class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1 block">Best
+                        Streak</span>
+                </div>
+            </div>
+            <div class="glass-card rounded-xl p-5 border border-outline-variant/20 mb-6">
+                <div class="flex justify-between mb-3">
+                    <span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Accuracy</span>
+                    <span id="result-accuracy" class="font-headline font-bold text-sm text-primary">0%</span>
+                </div>
+                <div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+                    <div id="result-accuracy-bar"
+                        class="h-full neural-gradient rounded-full transition-all duration-1000 progress-glow"
+                        style="width:0%"></div>
+                </div>
+            </div>
+            <!-- 3 BUTTONS: Try Again / See Progress / Back to Home -->
+            <div class="space-y-3">
+                <button onclick="restartQuiz()"
+                    class="w-full neural-gradient h-14 rounded-xl font-headline text-on-primary-fixed font-bold text-base tracking-widest uppercase flex items-center justify-center gap-3 shadow-[0_8px_32px_rgba(222,43,65,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300">
+                    <span class="material-symbols-outlined">replay</span> Try Again
+                </button>
+                <button onclick="goToProgress()"
+                    class="w-full neural-gradient h-14 rounded-xl font-headline text-on-primary-fixed font-bold text-base tracking-widest uppercase flex items-center justify-center gap-3 shadow-[0_8px_32px_rgba(222,43,65,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300">
+                    <span class="material-symbols-outlined">insights</span> See Progress
+                </button>
+                <button onclick="goHome()"
+                    class="w-full glass-card border border-outline-variant/30 h-14 rounded-xl font-headline text-on-surface font-bold text-base tracking-widest uppercase flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300">
+                    <span class="material-symbols-outlined">home</span> Back to Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEXT BUTTON FOOTER -->
+    <footer
+        class="fixed bottom-0 w-full p-6 bg-neutral-900/60 backdrop-blur-2xl shadow-[0px_-10px_30px_rgba(0,0,0,0.5)] z-40 rounded-t-xl">
+        <div class="max-w-2xl mx-auto">
+            <button id="next-btn" onclick="nextQuestion()" disabled
+                class="w-full h-14 rounded-xl font-headline text-on-primary-fixed font-bold text-base tracking-widest uppercase flex items-center justify-center gap-3 transition-all duration-300 opacity-40 cursor-not-allowed bg-surface-container-high">
+                Next Question <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+        </div>
+    </footer>
+
+    <div
+        class="fixed top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10">
+    </div>
+    <div
+        class="fixed bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-tertiary/5 rounded-full blur-[100px] pointer-events-none -z-10">
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════
+        //  QUESTION BANK
+        // ═══════════════════════════════════════════════
+        const QUESTIONS = {
+            Puzzle: {
+                icon: 'extension', color: '#ff8d8e',
+                questions: [
+                    { q: "Which shape logically completes the pattern: ◻ ◼ ◻ ◼ __?", options: ["◼", "◻", "◆", "△"], answer: 0, hint: "Look at the alternating pattern carefully.", difficulty: "Easy", xp: 10 },
+                    { q: "A cube has how many different net (unfolded flat) shapes?", options: ["8", "11", "6", "14"], answer: 1, hint: "It's more than you'd expect — think systematically.", difficulty: "Hard", xp: 25 },
+                    { q: "You see: 2, 4, 9, 16, 25 — which number does NOT belong?", options: ["4", "9", "2", "16"], answer: 2, hint: "Think about square numbers.", difficulty: "Medium", xp: 15 },
+                    { q: "A sequence goes: 🔺🔺🔷🔺🔺🔷 — what comes next?", options: ["🔷", "🔺", "◼", "🔹"], answer: 1, hint: "Look at how often 🔷 appears.", difficulty: "Easy", xp: 10 },
+                    { q: "How many squares are in a standard 4×4 grid (counting all sizes)?", options: ["16", "20", "30", "25"], answer: 2, hint: "Count 1×1, 2×2, 3×3, and 4×4 squares separately.", difficulty: "Hard", xp: 25 }
+                ]
+            },
+            Math: {
+                icon: 'functions', color: '#ff8d8e',
+                questions: [
+                    { q: "What is 17 × 13?", options: ["211", "221", "231", "201"], answer: 1, hint: "Try (17 × 10) + (17 × 3).", difficulty: "Easy", xp: 10 },
+                    { q: "A train travels 240 km in 3 hours. What is its speed?", options: ["70 km/h", "80 km/h", "90 km/h", "60 km/h"], answer: 1, hint: "Speed = Distance ÷ Time.", difficulty: "Easy", xp: 10 },
+                    { q: "What is 15% of 340?", options: ["48", "51", "54", "45"], answer: 1, hint: "10% of 340 is 34. Now find 5% more.", difficulty: "Medium", xp: 15 },
+                    { q: "Solve: 2x + 5 = 19. What is x?", options: ["6", "8", "7", "5"], answer: 2, hint: "Subtract 5 from both sides first.", difficulty: "Easy", xp: 10 },
+                    { q: "What is the next prime number after 23?", options: ["25", "27", "29", "31"], answer: 2, hint: "24 divisible by 2, 25 by 5, 27 by 3...", difficulty: "Medium", xp: 15 }
+                ]
+            },
+            Riddle: {
+                icon: 'psychology', color: '#c9a1ff',
+                questions: [
+                    { q: "I speak without a mouth, hear without ears. I have no body, but come alive with wind. What am I?", options: ["A ghost", "An echo", "A shadow", "A dream"], answer: 1, hint: "Think about how sound bounces off mountains.", difficulty: "Medium", xp: 15 },
+                    { q: "The more you take, the more you leave behind. What am I?", options: ["Time", "Memories", "Footsteps", "Breath"], answer: 2, hint: "Think about physical movement.", difficulty: "Easy", xp: 10 },
+                    { q: "I have cities but no houses, mountains but no trees, water but no fish. What am I?", options: ["A painting", "A map", "A mirror", "A dream"], answer: 1, hint: "It's something you use for navigation.", difficulty: "Easy", xp: 10 },
+                    { q: "What can run but never walks, has a mouth but never talks?", options: ["A river", "A clock", "A train", "The wind"], answer: 0, hint: "It's found in nature and flows downhill.", difficulty: "Easy", xp: 10 },
+                    { q: "I am not alive but I can grow. I don't have lungs but I need air. What am I?", options: ["A storm", "A plant", "Fire", "A wave"], answer: 2, hint: "It's orange and hot.", difficulty: "Medium", xp: 15 }
+                ]
+            },
+            Memory: {
+                icon: 'mindfulness', color: '#fe81a3',
+                questions: [
+                    { q: "Study this sequence: 7, 3, 9, 1, 5. What is the 3rd number?", options: ["3", "7", "9", "1"], answer: 2, hint: "Start from the first: 7 is 1st, 3 is 2nd...", difficulty: "Easy", xp: 10 },
+                    { q: "A grocery list: Milk, Eggs, Bread, Butter, Cheese. What is the 4th item?", options: ["Bread", "Eggs", "Cheese", "Butter"], answer: 3, hint: "Count: Milk(1), Eggs(2), Bread(3)...", difficulty: "Easy", xp: 10 },
+                    { q: "Colors in order: Red, Blue, Green, Yellow, Purple. Which was shown 2nd?", options: ["Green", "Blue", "Red", "Yellow"], answer: 1, hint: "Red came first in the sequence.", difficulty: "Easy", xp: 10 },
+                    { q: "Remember: Apple, Train, Cloud, Mirror, River. How many items were in the list?", options: ["4", "6", "5", "3"], answer: 2, hint: "Count carefully: Apple... Train... Cloud...", difficulty: "Medium", xp: 15 },
+                    { q: "Sequence: 4, 8, 15, 16, 23, 42 — sum of the 1st and last numbers?", options: ["44", "46", "48", "42"], answer: 1, hint: "First is 4, last is 42.", difficulty: "Hard", xp: 25 }
+                ]
+            },
+            Logic: {
+                icon: 'account_tree', color: '#ff8d8e',
+                questions: [
+                    { q: "All cats are animals. All animals need water. Do cats need water?", options: ["No", "Maybe", "Yes", "Impossible to tell"], answer: 2, hint: "Follow the chain of logic step by step.", difficulty: "Easy", xp: 10 },
+                    { q: "Complete the sequence: 2, 4, 8, 16, __", options: ["24", "30", "32", "28"], answer: 2, hint: "Each number is multiplied by something.", difficulty: "Easy", xp: 10 },
+                    { q: "If A > B and B > C, which statement is definitely true?", options: ["C > A", "A > C", "B > A", "C = A"], answer: 1, hint: "If A is bigger than B, and B is bigger than C...", difficulty: "Medium", xp: 15 },
+                    { q: "Find the next in the Fibonacci sequence: 1, 1, 2, 3, 5, 8, __", options: ["11", "12", "14", "13"], answer: 3, hint: "Add the last two numbers together.", difficulty: "Medium", xp: 15 },
+                    { q: "If no fish are mammals and all dolphins are mammals, are dolphins fish?", options: ["Yes", "Maybe", "No", "Sometimes"], answer: 2, hint: "Use the two given facts together.", difficulty: "Medium", xp: 15 }
+                ]
+            },
+            "Lateral Thinking": {
+                icon: 'lightbulb', color: '#c9a1ff',
+                questions: [
+                    { q: "How can you drop a raw egg onto a concrete floor without cracking it?", options: ["Use a soft egg", "Wrap it in cloth", "Concrete floors don't crack easily", "Drop it very slowly"], answer: 2, hint: "The question says the egg won't crack — think about WHAT won't crack.", difficulty: "Medium", xp: 20 },
+                    { q: "How many months have 28 days?", options: ["1", "2", "12", "6"], answer: 2, hint: "Every month has AT LEAST 28 days.", difficulty: "Easy", xp: 10 },
+                    { q: "A woman shoots her husband. Minutes later, they dine together. How?", options: ["She missed", "It was a dream", "She's a photographer", "He survived"], answer: 2, hint: "Think about non-lethal ways to 'shoot' someone.", difficulty: "Medium", xp: 20 },
+                    { q: "A rooster lays an egg on top of a barn roof. Which way does the egg roll?", options: ["Left", "Right", "Towards the wind", "Roosters don't lay eggs"], answer: 3, hint: "Think about who is doing the laying.", difficulty: "Easy", xp: 10 },
+                    { q: "You have two ropes each taking 1 hour to burn. How do you measure exactly 45 minutes?", options: ["Light rope 1 from both ends + second from one end simultaneously", "Cut the ropes in half", "Burn them at different times", "Use a stopwatch instead"], answer: 0, hint: "Burning from both ends halves the time.", difficulty: "Hard", xp: 30 }
+                ]
+            }
+        };
+
+        // ═══════════════════════════════════════════════
+        //  STATE VARIABLES
+        // ═══════════════════════════════════════════════
+        let currentTopic = '';
+        let questions = [];
+        let currentIndex = 0;
+        let xp = 0;
+        let streak = 0;
+        let bestStreak = 0;
+        let correctCount = 0;
+        let answered = false;
+        let timerInterval = null;
+        let timeLeft = 20;
+        let hintUsed = false;
+        const TIMER_MAX = 20;
+
+        // ═══════════════════════════════════════════════
+        //  BACKEND QUESTION FETCH
+        // ═══════════════════════════════════════════════
+        async function fetchBackendQuestions(topic) {
+            try {
+                const res = await fetch(`/api/questions?topic=${encodeURIComponent(topic)}&amount=5`, {
+                    credentials: 'include'
+                });
+                if (!res.ok) throw new Error('Question fetch failed');
+                const data = await res.json();
+                if (data.questions && data.questions.length) return data.questions;
+            } catch (error) {
+                console.warn('Backend quiz fetch failed:', error);
+            }
+            return [];
+        }
+
+        // ═══════════════════════════════════════════════
+        //  INIT — picks topic from user's interests
+        // ═══════════════════════════════════════════════
+        async function init() {
+            const interests = JSON.parse(localStorage.getItem('mf_interests') || '[]');
+            const validTopics = interests.filter(i => QUESTIONS[i]);
+
+            currentTopic = validTopics.length > 0
+                ? validTopics[Math.floor(Math.random() * validTopics.length)]
+                : Object.keys(QUESTIONS)[Math.floor(Math.random() * Object.keys(QUESTIONS).length)];
+
+            const backendQuestions = await fetchBackendQuestions(currentTopic);
+            questions = backendQuestions.length ? backendQuestions : QUESTIONS[currentTopic].questions;
+            loadQuestion();
+        }
+
+        // ═══════════════════════════════════════════════
+        //  LOAD QUESTION
+        // ═══════════════════════════════════════════════
+        function loadQuestion() {
+            answered = false;
+            hintUsed = false;
+            const q = questions[currentIndex];
+
+            document.getElementById('topic-label').textContent = currentTopic;
+            document.getElementById('topic-icon').textContent = QUESTIONS[currentTopic].icon;
+            document.getElementById('question-counter').textContent = `Q ${currentIndex + 1} / ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${(currentIndex / questions.length) * 100}%`;
+            document.getElementById('difficulty-tag').textContent = `⚡ ${q.difficulty} · +${q.xp} XP`;
+            document.getElementById('question-text').textContent = q.q;
+
+            const card = document.getElementById('question-card');
+            card.classList.remove('slide-in');
+            void card.offsetWidth;
+            card.classList.add('slide-in');
+
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('hint-btn').classList.remove('hidden');
+            document.getElementById('feedback-banner').classList.add('hidden');
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            ['A', 'B', 'C', 'D'].forEach((label, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full flex items-center gap-4 px-5 py-4 rounded-xl text-left';
+                btn.innerHTML = `<span class="option-letter">${label}</span><span class="font-body text-sm text-on-surface leading-snug">${q.options[i]}</span>`;
+                btn.onclick = () => selectAnswer(i, btn);
+                container.appendChild(btn);
+            });
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+            nextBtn.classList.add('opacity-40', 'cursor-not-allowed', 'bg-surface-container-high');
+            nextBtn.classList.remove('neural-gradient', 'shadow-[0_8px_32px_rgba(222,43,65,0.3)]', 'cursor-pointer');
+            nextBtn.innerHTML = `Next Question <span class="material-symbols-outlined">arrow_forward</span>`;
+
+            startTimer();
+        }
+
+        // ═══════════════════════════════════════════════
+        //  TIMER
+        // ═══════════════════════════════════════════════
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = TIMER_MAX;
+            updateTimerUI();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+                if (timeLeft <= 0) { clearInterval(timerInterval); timeExpired(); }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const offset = 125.66 * (1 - timeLeft / TIMER_MAX);
+            document.getElementById('timer-ring').style.strokeDashoffset = offset;
+            document.getElementById('timer-text').textContent = timeLeft;
+            const color = timeLeft <= 5 ? '#ff7351' : timeLeft <= 10 ? '#ffb347' : '#ff8d8e';
+            document.getElementById('timer-ring').setAttribute('stroke', color);
+        }
+
+        function timeExpired() {
+            if (answered) return;
+            answered = true;
+            streak = 0;
+            document.getElementById('streak-count').textContent = streak;
+            const q = questions[currentIndex];
+            document.querySelectorAll('.option-btn').forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.answer) btn.classList.add('correct');
+            });
+            showFeedback(false, "Time's Up!", `The correct answer was: ${q.options[q.answer]}`);
+            enableNext();
+        }
+
+        // ═══════════════════════════════════════════════
+        //  SELECT ANSWER
+        // ═══════════════════════════════════════════════
+        function selectAnswer(index, clickedBtn) {
+            if (answered) return;
+            answered = true;
+            clearInterval(timerInterval);
+
+            const q = questions[currentIndex];
+            const isCorrect = index === q.answer;
+
+            document.querySelectorAll('.option-btn').forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.answer) btn.classList.add('correct');
+            });
+
+            if (!isCorrect) {
+                clickedBtn.classList.add('wrong');
+                streak = 0;
+            } else {
+                clickedBtn.classList.add('correct');
+                const earnedXP = hintUsed ? Math.floor(q.xp * 0.7) : q.xp;
+                xp += earnedXP;
+                streak++;
+                correctCount++;
+                if (streak > bestStreak) bestStreak = streak;
+                document.getElementById('xp-display').textContent = `${xp} XP`;
+                document.getElementById('streak-count').textContent = streak;
+                spawnXPPop(earnedXP);
+            }
+
+            showFeedback(isCorrect,
+                isCorrect ? '✓ Correct!' : '✗ Incorrect',
+                isCorrect ? getMotivation() : `Correct answer: ${q.options[q.answer]}`
+            );
+            enableNext();
+        }
+
+        // ═══════════════════════════════════════════════
+        //  UI HELPERS
+        // ═══════════════════════════════════════════════
+        function showFeedback(correct, title, desc) {
+            const banner = document.getElementById('feedback-banner');
+            banner.className = `mt-6 rounded-xl px-5 py-4 flex items-center gap-4 transition-all ${correct ? 'bg-green-500/10 border border-green-500/30 text-green-400'
+                : 'bg-red-500/10 border border-red-500/30 text-red-400'
+                }`;
+            document.getElementById('feedback-icon').textContent = correct ? 'check_circle' : 'cancel';
+            document.getElementById('feedback-title').textContent = title;
+            document.getElementById('feedback-desc').textContent = desc;
+            banner.classList.remove('hidden');
+        }
+
+        function enableNext() {
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('opacity-40', 'cursor-not-allowed', 'bg-surface-container-high');
+            nextBtn.classList.add('neural-gradient', 'shadow-[0_8px_32px_rgba(222,43,65,0.3)]', 'cursor-pointer');
+            const isLast = currentIndex === questions.length - 1;
+            nextBtn.innerHTML = isLast
+                ? `See Results <span class="material-symbols-outlined">emoji_events</span>`
+                : `Next Question <span class="material-symbols-outlined">arrow_forward</span>`;
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex >= questions.length) { showResults(); } else { loadQuestion(); }
+        }
+
+        function showHint() {
+            if (hintUsed || answered) return;
+            hintUsed = true;
+            document.getElementById('hint-text').textContent = `💡 Hint: ${questions[currentIndex].hint}`;
+            document.getElementById('hint-box').classList.remove('hidden');
+            document.getElementById('hint-btn').classList.add('hidden');
+        }
+
+        function spawnXPPop(amount) {
+            const el = document.createElement('div');
+            el.textContent = `+${amount} XP`;
+            el.className = 'xp-pop fixed font-headline font-black text-primary text-lg pointer-events-none z-50';
+            el.style.cssText = 'top:60px;right:80px;';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1300);
+        }
+
+        function getMotivation() {
+            const msgs = ["Keep the momentum going!", "Your neural pathways are firing!", "Excellent deduction.", "Mind like a razor.", "Flawless logic.", "You're in the zone."];
+            return msgs[Math.floor(Math.random() * msgs.length)];
+        }
+
+        async function submitQuizResult() {
+            try {
+                const res = await fetch('/api/quiz/submit', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        topic: currentTopic,
+                        score: correctCount,
+                        total_questions: questions.length,
+                        xp_earned: xp,
+                        streak: bestStreak,
+                    })
+                });
+                if (!res.ok) {
+                    console.warn('Failed to submit quiz:', await res.text());
+                } else {
+                    const data = await res.json();
+                    localStorage.setItem('mf_xp', data.user.xp);
+                    localStorage.setItem('mf_level', data.user.level);
+                    localStorage.setItem('mf_streak', data.user.streak);
+                    localStorage.setItem('mf_quizzes_taken', data.user.quizzes_taken);
+                    localStorage.setItem('mf_correct_total', data.user.correct_total);
+                    localStorage.setItem('mf_questions_total', data.user.questions_total);
+                    localStorage.setItem('mf_interests', JSON.stringify(data.user.interests || []));
+                }
+            } catch (error) {
+                console.warn('Quiz submission error:', error);
+            }
+        }
+
+        // ═══════════════════════════════════════════════
+        //  SHOW RESULTS + SAVE ALL DATA TO localStorage
+        // ═══════════════════════════════════════════════
+        async function showResults() {
+            clearInterval(timerInterval);
+
+            // ── 1. XP (cumulative total) ──────────────────
+            const previousXP = parseInt(localStorage.getItem('mf_xp') || '0');
+            const newTotalXP = previousXP + xp;
+            localStorage.setItem('mf_xp', newTotalXP);
+
+            // ── 2. Level (every 100 XP = 1 level) ─────────
+            localStorage.setItem('mf_level', Math.floor(newTotalXP / 100) + 1);
+
+            // ── 3. Best streak ─────────────────────────────
+            const prevBest = parseInt(localStorage.getItem('mf_streak') || '0');
+            localStorage.setItem('mf_streak', Math.max(prevBest, bestStreak));
+
+            // ── 4. Quizzes taken ───────────────────────────
+            const prevQuizzes = parseInt(localStorage.getItem('mf_quizzes_taken') || '0');
+            localStorage.setItem('mf_quizzes_taken', prevQuizzes + 1);
+
+            // ── 5. Correct answers total ───────────────────
+            const prevCorrect = parseInt(localStorage.getItem('mf_correct_total') || '0');
+            localStorage.setItem('mf_correct_total', prevCorrect + correctCount);
+
+            // ── 6. Total questions answered ────────────────
+            const prevTotal = parseInt(localStorage.getItem('mf_questions_total') || '0');
+            localStorage.setItem('mf_questions_total', prevTotal + questions.length);
+
+            // ── 7. Topic accuracy & play count ────────────
+            const topicScores = JSON.parse(localStorage.getItem('mf_topic_scores') || '{}');
+            topicScores[currentTopic] = Math.round((correctCount / questions.length) * 100);
+            topicScores[currentTopic + '_played'] = (topicScores[currentTopic + '_played'] || 0) + 1;
+            localStorage.setItem('mf_topic_scores', JSON.stringify(topicScores));
+
+            // ── 8. Weekly activity heatmap ─────────────────
+            const activity = JSON.parse(localStorage.getItem('mf_weekly_activity') || '[0,0,0,0,0,0,0]');
+            const dayIndex = (new Date().getDay() + 6) % 7; // Mon=0 ... Sun=6
+            activity[dayIndex]++;
+            localStorage.setItem('mf_weekly_activity', JSON.stringify(activity));
+
+            // ── 9. Member join date (set once) ────────────
+            if (!localStorage.getItem('mf_joined')) {
+                localStorage.setItem('mf_joined', new Date().toISOString());
+            }
+
+            await submitQuizResult();
+
+            // ── Show result screen ─────────────────────────
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.querySelector('footer').classList.add('hidden');
+
+            const total = questions.length;
+            const accuracy = Math.round((correctCount / total) * 100);
+            const emoji = accuracy === 100 ? '🏆' : accuracy >= 60 ? '🧠' : '💪';
+            const title = accuracy === 100 ? 'Neural Mastery!' : accuracy >= 60 ? 'Strong Mind!' : 'Keep Training!';
+            const subtitle = accuracy === 100 ? 'Perfect score — your brain is on fire.'
+                : accuracy >= 60 ? 'Great performance. Push for perfection.'
+                    : 'Every rep makes you sharper. Try again!';
+
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-subtitle').textContent = subtitle;
+            document.getElementById('result-score').textContent = `${correctCount}/${total}`;
+            document.getElementById('result-xp').textContent = `${xp} XP`;
+            document.getElementById('result-streak').textContent = `🔥 ${bestStreak}`;
+            document.getElementById('result-accuracy').textContent = `${accuracy}%`;
+
+            document.getElementById('result-screen').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('result-accuracy-bar').style.width = `${accuracy}%`;
+            }, 300);
+        }
+
+        // ═══════════════════════════════════════════════
+        //  NAVIGATION FUNCTIONS
+        // ═══════════════════════════════════════════════
+
+        // Try Again — resets state and replays quiz
+        function restartQuiz() {
+            currentIndex = 0;
+            xp = 0;
+            streak = 0;
+            bestStreak = 0;
+            correctCount = 0;
+            answered = false;
+
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.querySelector('footer').classList.remove('hidden');
+            document.getElementById('xp-display').textContent = '0 XP';
+            document.getElementById('streak-count').textContent = '0';
+
+            init();
+        }
+
+        // See Progress → progress.html
+        function goToProgress() {
+            window.location.href = 'progress.html';
+        }
+
+        // Back to Home → home.html
+        function goHome() {
+            window.location.href = 'home.html';
+        }
+
+        // Back arrow → home.html
+        function goBack() {
+            window.location.href = 'home.html';
+        }
+
+        // ── START ────────────────────────────────────
+        init();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MindFlex - The High-Performance Sanctuary</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-container": "#4e000c",
+                        "surface-container": "#19191d",
+                        "outline": "#767578",
+                        "on-primary": "#640012",
+                        "primary-dim": "#de2b41",
+                        "secondary-fixed-dim": "#ffadc0",
+                        "on-tertiary-fixed": "#24004c",
+                        "on-background": "#fbf8fc",
+                        "secondary-fixed": "#ffc1ce",
+                        "surface-container-high": "#1f1f23",
+                        "secondary": "#fe81a3",
+                        "error-dim": "#d53d18",
+                        "tertiary": "#c9a1ff",
+                        "on-tertiary-fixed-variant": "#4c1d86",
+                        "on-error": "#450900",
+                        "primary": "#ff8d8e",
+                        "surface-container-highest": "#25252a",
+                        "tertiary-fixed-dim": "#bb8efa",
+                        "on-surface-variant": "#acaaae",
+                        "surface-container-lowest": "#000000",
+                        "surface": "#0e0e11",
+                        "on-primary-fixed": "#000000",
+                        "primary-fixed-dim": "#ff5963",
+                        "error-container": "#b92902",
+                        "on-surface": "#fbf8fc",
+                        "error": "#ff7351",
+                        "on-primary-fixed-variant": "#600011",
+                        "inverse-primary": "#be0c2e",
+                        "on-secondary-fixed": "#6a0930",
+                        "on-error-container": "#ffd2c8",
+                        "surface-dim": "#0e0e11",
+                        "inverse-on-surface": "#555458",
+                        "outline-variant": "#48474b",
+                        "inverse-surface": "#fbf8fc",
+                        "surface-variant": "#25252a",
+                        "surface-bright": "#2c2c30",
+                        "background": "#0e0e11",
+                        "primary-container": "#ff7579",
+                        "secondary-dim": "#f17798",
+                        "primary-fixed": "#ff7579",
+                        "surface-tint": "#ff8d8e",
+                        "on-tertiary-container": "#390072",
+                        "on-tertiary": "#45137f",
+                        "surface-container-low": "#131316",
+                        "secondary-container": "#832042",
+                        "on-secondary-fixed-variant": "#902b4c",
+                        "tertiary-dim": "#b588f4",
+                        "on-secondary-container": "#ffc0cd",
+                        "tertiary-container": "#be90fd",
+                        "on-secondary": "#5a0026",
+                        "tertiary-fixed": "#c79eff"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+        }
+
+        .neural-glow {
+            box-shadow: 0 0 60px 10px rgba(222, 43, 65, 0.15)
+        }
+
+        .grain-overlay {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBR_8WOo5M7E-UZlDRJay0OR8uHbP3-aT-oA7SEQkpXvhzv1u3CGl9HJPDSqZ45Ao3gdcETgLQVfvfANrxPsVk06nwWeRQy1Y2VwWHEw13O_7aDA_TkReADDJ2_NK5DWTULNKaqMr_hRc8kwKoDCfAAYZgGXBItzJS_4R-w6GeESRzXWAPWzRaLnldexOkFMxWJyJ3JdzBbsdH06zlKX_iYCtv8M6NxgzXnK7tWz237VIMpmk7ELkwhtYpwgwObJWDdI-e0RRGOyw);
+            opacity: 0.05;
+            pointer-events: none
+        }
+
+        .bg-background {
+            background-color: #0e0e11 !important;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body selection:bg-primary-dim selection:text-white overflow-hidden">
+    <!-- Splash Screen Container -->
+    <main
+        class="relative h-screen w-screen flex flex-col items-center justify-center bg-surface-container-lowest overflow-hidden">
+        <!-- Subtle Background Atmospheric Depth -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] rounded-full bg-primary-dim/5 blur-[120px]">
+            </div>
+            <div class="absolute -bottom-[20%] -right-[10%] w-[50%] h-[50%] rounded-full bg-tertiary/5 blur-[100px]">
+            </div>
+            <div class="absolute inset-0 grain-overlay"></div>
+        </div>
+        <!-- Central High-Impact Logo Section -->
+        <div class="relative z-10 flex flex-col items-center justify-center scale-110">
+            <!-- Symbolic Neural Logo -->
+            <div class="relative group">
+                <!-- Outer Ring -->
+                <div class="absolute inset-0 rounded-full border border-primary/20 scale-150 blur-sm"></div>
+                <!-- Main Logo Symbol -->
+                <div
+                    class="relative w-32 h-32 md:w-40 md:h-40 flex items-center justify-center rounded-full bg-surface-container-highest shadow-[0px_0px_50px_rgba(222,43,65,0.3)] neural-glow border border-outline-variant/10">
+                    <span class="material-symbols-outlined text-primary-dim text-7xl md:text-8xl"
+                        style="font-variation-settings: 'FILL' 1;">
+                        psychology
+                    </span>
+                    <!-- Inner Orbiting Accents -->
+                    <div
+                        class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary shadow-[0_0_15px_rgba(255,141,142,0.6)]">
+                    </div>
+                </div>
+            </div>
+            <!-- Secondary Visual Layer: Simulated "Zoom" Aura -->
+            <div
+                class="absolute inset-0 w-64 h-64 md:w-80 md:h-80 -translate-x-1/4 -translate-y-1/4 rounded-full border-[0.5px] border-primary/5 scale-125 opacity-40">
+            </div>
+        </div>
+        <!-- Footer Branding -->
+        <div class="absolute bottom-16 z-20 flex flex-col items-center space-y-4">
+            <!-- Brand Name from JSON: MINDFLEX -->
+            <h1 class="font-headline text-3xl md:text-4xl font-bold tracking-[0.4em] text-on-background uppercase">
+                MINDFLEX
+            </h1>
+            <!-- Minimal Descriptor -->
+            <div class="flex items-center space-x-3">
+                <div class="h-[1px] w-8 bg-outline-variant/30"></div>
+                <span class="font-label text-xs tracking-[0.2em] text-on-surface-variant font-medium uppercase">
+                    Neural Performance Lab
+                </span>
+                <div class="h-[1px] w-8 bg-outline-variant/30"></div>
+            </div>
+        </div>
+        <!-- Progress Indicator (Minimalist) -->
+        <div class="absolute bottom-8 w-48 h-[2px] bg-surface-container-highest rounded-full overflow-hidden">
+            <div
+                class="h-full w-1/3 bg-gradient-to-r from-primary-dim to-primary shadow-[0_0_10px_rgba(222,43,65,0.5)] rounded-full">
+            </div>
+        </div>
+        <!-- Hidden but present: Background Imagery Visual Prompts -->
+        <div class="hidden">
+            <!-- Descriptive prompt for the atmospheric background layers -->
+            <div
+                data-alt="Dark obsidian background with deep red nebulous light flares and subtle film grain texture, high-end cinematic feel">
+            </div>
+        </div>
+    </main>
+    <!-- Navigation suppression check: As this is a Splash/Onboarding screen, global shells are suppressed per "The Destination Rule" and "Automatic Suppression" -->
+    <!-- Interaction Layer (Optional Hint) -->
+    <div class="fixed bottom-4 left-0 w-full flex justify-center opacity-40">
+        <p class="font-body text-[10px] tracking-widest text-outline uppercase">Initializing Sanctuary Environment...
+        </p>
+    </div>
+    <!-- ✅ Single clean script — auto redirects to login after 3 seconds -->
+    <script>
+        setTimeout(() => {
+            window.location.href = 'login.html';
+        }, 3000);
+    </script>
+</body>
+
+</html>

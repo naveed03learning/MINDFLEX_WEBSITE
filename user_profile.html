@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MindFlex - Profile</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#832042", "surface-container": "#19191d",
+                        "on-error-container": "#ffd2c8", "outline-variant": "#48474b",
+                        "outline": "#767578", "primary-dim": "#de2b41",
+                        "tertiary-container": "#be90fd", "on-primary-fixed": "#000000",
+                        "on-background": "#fbf8fc", "error": "#ff7351",
+                        "tertiary": "#c9a1ff", "background": "#0e0e11",
+                        "surface": "#0e0e11", "primary": "#ff8d8e",
+                        "primary-fixed": "#ff7579", "surface-container-highest": "#25252a",
+                        "surface-bright": "#2c2c30", "surface-container-high": "#1f1f23",
+                        "surface-container-lowest": "#000000", "on-primary": "#640012",
+                        "surface-variant": "#25252a", "secondary": "#fe81a3",
+                        "primary-container": "#ff7579", "on-surface": "#fbf8fc",
+                        "on-error": "#450900", "tertiary-fixed": "#c79eff",
+                        "on-tertiary": "#45137f", "on-surface-variant": "#acaaae",
+                        "surface-container-low": "#131316",
+                    },
+                    fontFamily: { "headline": ["Space Grotesk"], "body": ["Manrope"], "label": ["Manrope"] },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(37, 37, 42, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .neural-glow {
+            box-shadow: 0 0 40px rgba(255, 141, 142, 0.25);
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+
+        /* Interest tag pill */
+        .interest-tag {
+            background: rgba(255, 141, 142, 0.1);
+            border: 1px solid rgba(255, 141, 142, 0.25);
+            color: #ff8d8e;
+            padding: 4px 14px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .bg-background {
+            background-color: #0e0e11 !important;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body selection:bg-primary/30 min-h-screen pb-32">
+
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-[#0e0e11]/40 backdrop-blur-md flex justify-between items-center px-8 py-4 shadow-[0px_24px_48px_rgba(0,0,0,0.4)]">
+        <div class="flex items-center gap-4">
+            <!-- Back to Home -->
+            <a href="home.html">
+                <span
+                    class="material-symbols-outlined text-primary hover:scale-105 transition-transform duration-300 cursor-pointer">arrow_back</span>
+            </a>
+            <h1 class="text-2xl font-bold tracking-tighter text-primary font-['Space_Grotesk']">MindFlex</h1>
+        </div>
+        <div
+            class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20 hover:scale-105 transition-transform duration-300 cursor-pointer">
+            <img alt="Profile" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoMvO8JoU1zwHxpjkzhvOv35iEQVA3F09RmsjK3ki8IG_7NdCZwkzyW1V6SMM3iQbcQduuJsPuh6nq602A5TB3ppARccX79dBuTp4Izst-W55K84VafHlU30B6MH0d06f7pEWHBJpa_04zo41C31dFARAqrhEHahCC9XO1D0rZyz_D4cDk3obJdsE9C7b9yzNTzGL3E2ojm8v1KdJVk933U2EjnEl_sZGMPaQXxKl0Vinvtqz3igIzoEZ01GqjROwEyg0FiWArag" />
+        </div>
+    </header>
+
+    <main class="pt-28 px-6 max-w-md mx-auto space-y-10">
+
+        <!-- Profile Header Section -->
+        <section class="flex flex-col items-center text-center space-y-6">
+            <div class="relative">
+                <div class="absolute inset-0 bg-primary/20 rounded-full blur-2xl animate-pulse"></div>
+                <div
+                    class="relative w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-primary to-primary-dim neural-glow">
+                    <img alt="User Avatar" class="w-full h-full rounded-full object-cover border-4 border-background"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeKbfjZyIlPQ_onN9F-ZsNODxP_C8j2UVQ3-0S2aXhIXWU2gDuBb9duKIu2R6keKH8u2AO2TF_UsWm9FFMqkhvdE8LcSn5XTZYh5mqAn9RNSvOHAqvBnCLobRKbAXaJEtZ_Q3ijvz4Z1rdPh7JnEsEggpCYGXUbp52yaewBo_1LhwwMLojuR8M1YW1v3kCUQ2Tpm2PrNu6oEs7qkv0XKKzzs1dLHlfHL_cIXb2TEe4Lk3T86wND2yH38haKUifvWnB8AwgLmfreg" />
+                </div>
+            </div>
+            <div class="space-y-2">
+                <!-- ✅ Username from localStorage -->
+                <h2 id="profile-username" class="font-headline text-3xl font-bold tracking-tight text-on-surface">
+                    Loading...
+                </h2>
+                <!-- ✅ Level from localStorage -->
+                <p id="profile-level" class="text-primary font-label text-sm uppercase tracking-[0.2em]">
+                    Neural Rank: Level 1
+                </p>
+                <!-- ✅ Interests tags -->
+                <div id="profile-interests" class="flex flex-wrap justify-center gap-2 mt-3">
+                    <!-- Tags injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Grid -->
+        <section class="grid grid-cols-2 gap-4">
+            <!-- XP Bar -->
+            <div
+                class="glass-card p-6 rounded-lg col-span-2 flex justify-between items-center group hover:bg-surface-container-highest transition-colors">
+                <div class="space-y-1">
+                    <p class="text-on-surface-variant text-xs font-label uppercase tracking-widest">Total XP Earned</p>
+                    <!-- ✅ XP from localStorage -->
+                    <p id="profile-xp" class="font-headline text-3xl font-bold text-primary">0 XP</p>
+                </div>
+                <div class="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                </div>
+            </div>
+
+            <!-- Streak -->
+            <div class="glass-card p-5 rounded-lg space-y-4 hover:bg-surface-container-highest transition-colors">
+                <div
+                    class="h-10 w-10 rounded-xl bg-surface-container-high flex items-center justify-center text-orange-400">
+                    <span class="text-xl">🔥</span>
+                </div>
+                <div>
+                    <p class="text-on-surface-variant text-[10px] font-label uppercase tracking-widest">Best Streak</p>
+                    <!-- ✅ Streak from localStorage -->
+                    <p id="profile-streak" class="font-headline text-xl font-semibold">0</p>
+                </div>
+            </div>
+
+            <!-- Member Since -->
+            <div class="glass-card p-5 rounded-lg space-y-4 hover:bg-surface-container-highest transition-colors">
+                <div
+                    class="h-10 w-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                </div>
+                <div>
+                    <p class="text-on-surface-variant text-[10px] font-label uppercase tracking-widest">Member Since</p>
+                    <!-- ✅ Join date from localStorage -->
+                    <p id="profile-joined" class="font-headline text-xl font-semibold">Today</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stored Cognitive Data -->
+        <section class="space-y-4">
+            <div class="flex items-center justify-between px-2">
+                <h3 class="font-headline text-lg font-semibold text-on-surface">Stored Cognitive Data</h3>
+                <span
+                    class="text-[10px] bg-primary/10 text-primary px-2 py-1 rounded-full font-label tracking-tighter">ENCRYPTED</span>
+            </div>
+            <div class="space-y-3">
+                <button
+                    class="w-full glass-card p-5 rounded-lg flex items-center gap-4 group hover:bg-surface-container-highest active:scale-[0.98] transition-all text-left">
+                    <div
+                        class="h-10 w-10 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">map</span>
+                    </div>
+                    <span class="flex-grow font-medium text-on-surface">Personalized Neural Map</span>
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+                </button>
+                <button
+                    class="w-full glass-card p-5 rounded-lg flex items-center gap-4 group hover:bg-surface-container-highest active:scale-[0.98] transition-all text-left">
+                    <div
+                        class="h-10 w-10 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">history_edu</span>
+                    </div>
+                    <span class="flex-grow font-medium text-on-surface">Historical Training Data</span>
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+                </button>
+                <button
+                    class="w-full glass-card p-5 rounded-lg flex items-center gap-4 group hover:bg-surface-container-highest active:scale-[0.98] transition-all text-left">
+                    <div
+                        class="h-10 w-10 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">link</span>
+                    </div>
+                    <span class="flex-grow font-medium text-on-surface">Linked Neural Accounts</span>
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+                </button>
+                <button
+                    class="w-full glass-card p-5 rounded-lg flex items-center gap-4 group hover:bg-surface-container-highest active:scale-[0.98] transition-all text-left">
+                    <div
+                        class="h-10 w-10 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">encrypted</span>
+                    </div>
+                    <span class="flex-grow font-medium text-on-surface">Privacy &amp; Encryption Settings</span>
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Logout -->
+        <section class="pb-10">
+            <button id="logout-btn"
+                class="w-full py-5 rounded-xl border border-outline-variant/30 text-on-surface-variant font-label uppercase tracking-widest text-sm hover:bg-primary/5 hover:text-primary hover:border-primary/30 transition-all active:scale-95">
+                Terminate Current Session
+            </button>
+        </section>
+
+    </main>
+
+    <!-- BottomNavBar -->
+   <nav class="fixed bottom-0 w-full z-50 rounded-t-[2rem] bg-neutral-900/60 backdrop-blur-2xl flex justify-around items-center h-20 px-4 pb-4 shadow-[0px_-10px_30px_rgba(0,0,0,0.5)]">
+
+    <!-- Home -->
+    <a class="flex flex-col items-center justify-center text-neutral-500 py-2 px-6 hover:text-red-300 transition-colors active:scale-95 duration-200"
+        href="home.html">
+        <span class="material-symbols-outlined">home</span>
+        <span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Home</span>
+    </a>
+
+    <!-- Progress -->
+    <a class="flex flex-col items-center justify-center text-neutral-500 py-2 px-6 hover:text-red-300 transition-colors active:scale-95 duration-200"
+        href="progress.html">
+        <span class="material-symbols-outlined">insights</span>
+        <span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Progress</span>
+    </a>
+
+    <!-- Profile (Active) -->
+    <a class="flex flex-col items-center justify-center text-red-400 bg-red-950/20 rounded-full py-2 px-6 shadow-[0_0_15px_rgba(215,38,61,0.2)] active:scale-95 duration-200"
+        href="user_profile.html">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+        <span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Profile</span>
+    </a>
+
+</nav>
+
+    <!-- ✅ Script: loads all login data from localStorage into profile page -->
+    <script>
+        async function loadProfile() {
+            try {
+                const res = await fetch('/api/profile', { credentials: 'include' });
+                if (!res.ok) throw new Error('unauthorized');
+                const data = await res.json();
+                const user = data.user;
+
+                localStorage.setItem('mf_user', user.username);
+                localStorage.setItem('mf_uid', user.id);
+                localStorage.setItem('mf_xp', user.xp);
+                localStorage.setItem('mf_level', user.level);
+                localStorage.setItem('mf_streak', user.streak);
+                localStorage.setItem('mf_joined', user.joined_at);
+                localStorage.setItem('mf_interests', JSON.stringify(user.interests || []));
+
+                document.getElementById('profile-username').textContent = user.username;
+                document.getElementById('profile-level').textContent = `Neural Rank: Level ${user.level}`;
+                document.getElementById('profile-xp').textContent = `${user.xp} XP`;
+                document.getElementById('profile-streak').textContent = `🔥 ${user.best_streak}`;
+                document.getElementById('profile-joined').textContent = new Date(user.joined_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+
+                const tagsContainer = document.getElementById('profile-interests');
+                const interests = user.interests || [];
+                tagsContainer.innerHTML = interests.length ? interests.map(i => `<span class="interest-tag">${i}</span>`).join('') : '<span class="text-on-surface-variant text-xs">No interests selected</span>';
+            } catch (error) {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            }
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+            localStorage.clear();
+            window.location.href = 'login.html';
+        });
+
+        loadProfile();
+    </script>
+
+</body>
+
+</html>

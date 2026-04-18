@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MindFlex - Progress</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container": "#19191d",
+                        "outline-variant": "#48474b",
+                        "outline": "#767578",
+                        "primary-dim": "#de2b41",
+                        "on-background": "#fbf8fc",
+                        "surface-container-high": "#1f1f23",
+                        "tertiary": "#c9a1ff",
+                        "primary": "#ff8d8e",
+                        "surface-container-highest": "#25252a",
+                        "on-surface-variant": "#acaaae",
+                        "surface": "#0e0e11",
+                        "on-primary-fixed": "#000000",
+                        "on-surface": "#fbf8fc",
+                        "background": "#0e0e11",
+                        "primary-container": "#ff7579",
+                        "primary-fixed": "#ff7579",
+                        "surface-container-low": "#131316",
+                        "secondary-container": "#832042",
+                        "secondary": "#fe81a3",
+                        "surface-bright": "#2c2c30",
+                        "surface-variant": "#25252a",
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(37, 37, 42, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .neural-gradient {
+            background: linear-gradient(135deg, #ff8d8e 0%, #de2b41 100%);
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+
+        /* Animated progress bar */
+        .progress-bar-fill {
+            transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Topic bar animation */
+        .topic-bar {
+            transition: width 1.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Stat card entrance */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.5s ease forwards;
+        }
+
+        .fade-up-1 {
+            animation-delay: 0.05s;
+            opacity: 0;
+        }
+
+        .fade-up-2 {
+            animation-delay: 0.15s;
+            opacity: 0;
+        }
+
+        .fade-up-3 {
+            animation-delay: 0.25s;
+            opacity: 0;
+        }
+
+        .fade-up-4 {
+            animation-delay: 0.35s;
+            opacity: 0;
+        }
+
+        .fade-up-5 {
+            animation-delay: 0.45s;
+            opacity: 0;
+        }
+
+        .fade-up-6 {
+            animation-delay: 0.55s;
+            opacity: 0;
+        }
+
+        /* Glow pulse on XP bar */
+        .xp-glow {
+            box-shadow: 0 0 16px rgba(222, 43, 65, 0.5);
+        }
+
+        /* Activity dot */
+        .activity-dot-active {
+            background: #ff8d8e;
+            box-shadow: 0 0 6px rgba(255, 141, 142, 0.6);
+        }
+
+        .activity-dot-mid {
+            background: rgba(255, 141, 142, 0.4);
+        }
+
+        .activity-dot-empty {
+            background: rgba(72, 71, 75, 0.3);
+        }
+
+        /* Achievement badge */
+        .badge-earned {
+            border: 1px solid rgba(255, 141, 142, 0.3);
+            background: rgba(255, 141, 142, 0.08);
+        }
+
+        .badge-locked {
+            border: 1px solid rgba(72, 71, 75, 0.2);
+            background: rgba(37, 37, 42, 0.3);
+            opacity: 0.4;
+        }
+
+        /* Ambient glows */
+        .glow-top {
+            background: radial-gradient(circle, rgba(255, 141, 142, 0.06) 0%, transparent 70%);
+        }
+
+        .glow-bottom {
+            background: radial-gradient(circle, rgba(201, 161, 255, 0.05) 0%, transparent 70%);
+        }
+
+        .bg-background {
+            background-color: #0e0e11 !important;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body selection:bg-primary/30 min-h-screen pb-32">
+
+    <!-- Ambient glows -->
+    <div class="fixed top-0 right-0 w-[500px] h-[500px] glow-top pointer-events-none -z-10"></div>
+    <div class="fixed bottom-0 left-0 w-[400px] h-[400px] glow-bottom pointer-events-none -z-10"></div>
+
+    <!-- Header -->
+    <header
+        class="fixed top-0 w-full z-50 bg-[#0e0e11]/40 backdrop-blur-xl flex justify-between items-center px-6 h-16 shadow-[0px_24px_48px_rgba(0,0,0,0.4)]">
+        <div class="flex items-center gap-4">
+            <a href="home.html">
+                <span
+                    class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer p-2 rounded-full hover:bg-neutral-800/50 transition-all">arrow_back</span>
+            </a>
+            <h1 class="font-headline text-xl font-bold tracking-widest text-neutral-100 uppercase">MINDFLEX</h1>
+        </div>
+        <!-- XP chip in header -->
+        <div class="flex items-center gap-2 bg-surface-container-high px-3 py-1.5 rounded-full">
+            <span class="material-symbols-outlined text-primary text-base"
+                style="font-variation-settings:'FILL' 1">bolt</span>
+            <span id="header-xp" class="font-headline font-bold text-sm text-primary">0 XP</span>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-8 px-6 max-w-2xl mx-auto space-y-8">
+
+        <!-- Page Title -->
+        <div class="fade-up fade-up-1">
+            <span class="font-label text-primary text-[10px] font-bold uppercase tracking-[0.2em]">Neural
+                Analytics</span>
+            <h2 class="font-headline text-3xl font-bold tracking-tight mt-1">Your Progress</h2>
+        </div>
+
+        <!-- ── LEVEL & XP CARD ─────────────────────────────── -->
+        <section class="glass-card rounded-xl p-6 border border-outline-variant/20 fade-up fade-up-1">
+            <div class="flex justify-between items-start mb-5">
+                <div>
+                    <p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Current
+                        Standing</p>
+                    <h3 id="level-display" class="font-headline text-2xl font-bold text-on-surface">Level 1</h3>
+                    <p id="rank-title" class="text-primary text-xs font-semibold uppercase tracking-widest mt-0.5">
+                        Initiate</p>
+                </div>
+                <div class="text-right">
+                    <p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Next Level
+                    </p>
+                    <p id="xp-fraction" class="font-headline text-lg font-bold text-primary">0 / 100 XP</p>
+                </div>
+            </div>
+            <!-- XP Progress Bar -->
+            <div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                <div id="xp-bar" class="progress-bar-fill h-full neural-gradient rounded-full xp-glow"
+                    style="width: 0%"></div>
+            </div>
+            <p id="xp-to-next" class="text-on-surface-variant text-xs mt-2 text-right">0 XP to next level</p>
+        </section>
+
+        <!-- ── QUICK STATS GRID ───────────────────────────── -->
+        <section class="grid grid-cols-3 gap-3 fade-up fade-up-2">
+            <!-- Total XP -->
+            <div class="glass-card rounded-xl p-4 text-center border border-outline-variant/20">
+                <span class="material-symbols-outlined text-primary mb-1 block"
+                    style="font-variation-settings:'FILL' 1">bolt</span>
+                <p id="stat-xp" class="font-headline text-xl font-black text-primary">0</p>
+                <p class="font-label text-[9px] uppercase tracking-widest text-on-surface-variant mt-1">Total XP</p>
+            </div>
+            <!-- Best Streak -->
+            <div class="glass-card rounded-xl p-4 text-center border border-outline-variant/20">
+                <span class="text-xl block mb-1">🔥</span>
+                <p id="stat-streak" class="font-headline text-xl font-black text-orange-400">0</p>
+                <p class="font-label text-[9px] uppercase tracking-widest text-on-surface-variant mt-1">Best Streak</p>
+            </div>
+            <!-- Quizzes Taken -->
+            <div class="glass-card rounded-xl p-4 text-center border border-outline-variant/20">
+                <span class="material-symbols-outlined text-tertiary mb-1 block"
+                    style="font-variation-settings:'FILL' 1">quiz</span>
+                <p id="stat-quizzes" class="font-headline text-xl font-black text-tertiary">0</p>
+                <p class="font-label text-[9px] uppercase tracking-widest text-on-surface-variant mt-1">Quizzes</p>
+            </div>
+            <!-- Accuracy -->
+            <div class="glass-card rounded-xl p-4 text-center border border-outline-variant/20">
+                <span class="material-symbols-outlined text-green-400 mb-1 block"
+                    style="font-variation-settings:'FILL' 1">target</span>
+                <p id="stat-accuracy" class="font-headline text-xl font-black text-green-400">0%</p>
+                <p class="font-label text-[9px] uppercase tracking-widest text-on-surface-variant mt-1">Accuracy</p>
+            </div>
+            <!-- Correct Answers -->
+            <div class="glass-card rounded-xl p-4 text-center border border-outline-variant/20">
+                <span class="material-symbols-outlined text-primary mb-1 block"
+                    style="font-variation-settings:'FILL' 1">check_circle</span>
+                <p id="stat-correct" class="font-headline text-xl font-black text-primary">0</p>
+                <p class="font-label text-[9px] uppercase tracking-widest text-on-surface-variant mt-1">Correct</p>
+            </div>
+            <!-- Time Spent -->
+            <div class="glass-card rounded-xl p-4 text-center border border-outline-variant/20">
+                <span class="material-symbols-outlined text-secondary mb-1 block"
+                    style="font-variation-settings:'FILL' 1">timer</span>
+                <p id="stat-time" class="font-headline text-xl font-black text-secondary">0m</p>
+                <p class="font-label text-[9px] uppercase tracking-widest text-on-surface-variant mt-1">Time Spent</p>
+            </div>
+        </section>
+
+        <!-- ── TOPIC PERFORMANCE ──────────────────────────── -->
+        <section class="glass-card rounded-xl p-6 border border-outline-variant/20 fade-up fade-up-3">
+            <h3 class="font-headline text-lg font-bold mb-5">Topic Performance</h3>
+            <div id="topic-bars" class="space-y-4">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- ── WEEKLY ACTIVITY HEATMAP ────────────────────── -->
+        <section class="glass-card rounded-xl p-6 border border-outline-variant/20 fade-up fade-up-4">
+            <div class="flex justify-between items-center mb-5">
+                <h3 class="font-headline text-lg font-bold">Weekly Activity</h3>
+                <span id="active-days" class="font-label text-xs text-primary font-bold uppercase tracking-widest">0
+                    days active</span>
+            </div>
+            <!-- Day labels -->
+            <div class="grid grid-cols-7 gap-1.5 mb-2">
+                <span class="font-label text-[9px] text-on-surface-variant text-center uppercase">Mon</span>
+                <span class="font-label text-[9px] text-on-surface-variant text-center uppercase">Tue</span>
+                <span class="font-label text-[9px] text-on-surface-variant text-center uppercase">Wed</span>
+                <span class="font-label text-[9px] text-on-surface-variant text-center uppercase">Thu</span>
+                <span class="font-label text-[9px] text-on-surface-variant text-center uppercase">Fri</span>
+                <span class="font-label text-[9px] text-on-surface-variant text-center uppercase">Sat</span>
+                <span class="font-label text-[9px] text-on-surface-variant text-center uppercase">Sun</span>
+            </div>
+            <!-- Activity dots -->
+            <div id="activity-grid" class="grid grid-cols-7 gap-1.5">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- ── ACHIEVEMENTS ───────────────────────────────── -->
+        <section class="fade-up fade-up-5">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-headline text-lg font-bold">Achievements</h3>
+                <span id="badges-count"
+                    class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">0 / 8 earned</span>
+            </div>
+            <div id="badges-grid" class="grid grid-cols-2 gap-3">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- ── INTERESTS SUMMARY ──────────────────────────── -->
+        <section class="glass-card rounded-xl p-6 border border-outline-variant/20 fade-up fade-up-6">
+            <h3 class="font-headline text-lg font-bold mb-4">Training Focus</h3>
+            <div id="interests-list" class="flex flex-wrap gap-2">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav
+        class="fixed bottom-0 w-full z-50 rounded-t-[2rem] bg-neutral-900/60 backdrop-blur-2xl flex justify-around items-center h-20 px-4 pb-4 shadow-[0px_-10px_30px_rgba(0,0,0,0.5)]">
+        <a class="flex flex-col items-center justify-center text-neutral-500 py-2 px-6 hover:text-red-300 transition-colors active:scale-95 duration-200"
+            href="home.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Home</span>
+        </a>
+        <!-- Progress (Active) -->
+        <a class="flex flex-col items-center justify-center text-red-400 bg-red-950/20 rounded-full py-2 px-6 shadow-[0_0_15px_rgba(215,38,61,0.2)] active:scale-95 duration-200"
+            href="progress.html">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+            <span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Progress</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-neutral-500 py-2 px-6 hover:text-red-300 transition-colors active:scale-95 duration-200"
+            href="user_profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Profile</span>
+        </a>
+    </nav>
+
+    <script>
+        // ── Helpers ──────────────────────────────────────────────────────────────
+        const get = key => localStorage.getItem(key);
+        const getNum = key => parseInt(get(key) || '0');
+
+        async function loadProgress() {
+            try {
+                const res = await fetch('/api/progress', { credentials: 'include' });
+                if (!res.ok) throw new Error('unauthorized');
+                const data = await res.json();
+
+                const xp = data.xp;
+                const level = data.level;
+                const streak = data.streak;
+                const quizzes = data.quizzes_taken;
+                const correct = data.correct_total;
+                const totalQ = data.questions_total;
+                const interests = data.interests || [];
+                const topicData = data.topic_stats || {};
+                const activity = data.weekly_activity || [0, 0, 0, 0, 0, 0, 0];
+                const username = data.username || get('mf_user') || 'User';
+                const timeMins = getNum('mf_time_spent_mins');
+
+                localStorage.setItem('mf_user', username);
+                localStorage.setItem('mf_xp', xp);
+                localStorage.setItem('mf_level', level);
+                localStorage.setItem('mf_streak', streak);
+                localStorage.setItem('mf_quizzes_taken', quizzes);
+                localStorage.setItem('mf_correct_total', correct);
+                localStorage.setItem('mf_questions_total', totalQ);
+                localStorage.setItem('mf_interests', JSON.stringify(interests));
+                localStorage.setItem('mf_weekly_activity', JSON.stringify(activity));
+                localStorage.setItem('mf_topic_scores', JSON.stringify(topicData));
+
+                const RANKS = [
+                    { min: 0, title: 'Initiate', xpPerLevel: 100 },
+                    { min: 5, title: 'Apprentice', xpPerLevel: 150 },
+                    { min: 10, title: 'Analyst', xpPerLevel: 200 },
+                    { min: 15, title: 'Strategist', xpPerLevel: 300 },
+                    { min: 20, title: 'Visionary', xpPerLevel: 500 },
+                    { min: 30, title: 'Sovereign', xpPerLevel: 750 },
+                    { min: 50, title: 'Neural Sage', xpPerLevel: 1000 },
+                ];
+
+                function getRank(lvl) {
+                    for (let i = RANKS.length - 1; i >= 0; i--) {
+                        if (lvl >= RANKS[i].min) return RANKS[i];
+                    }
+                    return RANKS[0];
+                }
+
+                const rank = getRank(level);
+                const xpForThisLevel = xp % rank.xpPerLevel;
+                const xpPercent = Math.min(100, Math.round((xpForThisLevel / rank.xpPerLevel) * 100));
+                const xpLeft = rank.xpPerLevel - xpForThisLevel;
+                const accuracy = totalQ > 0 ? Math.round((correct / totalQ) * 100) : 0;
+
+                document.getElementById('header-xp').textContent = `${xp} XP`;
+                document.getElementById('level-display').textContent = `Level ${level}`;
+                document.getElementById('rank-title').textContent = rank.title;
+                document.getElementById('xp-fraction').textContent = `${xpForThisLevel} / ${rank.xpPerLevel} XP`;
+                document.getElementById('xp-to-next').textContent = `${xpLeft} XP to Level ${level + 1}`;
+
+                setTimeout(() => {
+                    document.getElementById('xp-bar').style.width = xpPercent + '%';
+                }, 200);
+
+                document.getElementById('stat-xp').textContent = xp;
+                document.getElementById('stat-streak').textContent = streak;
+                document.getElementById('stat-quizzes').textContent = quizzes;
+                document.getElementById('stat-accuracy').textContent = accuracy + '%';
+                document.getElementById('stat-correct').textContent = correct;
+                document.getElementById('stat-time').textContent = timeMins >= 60
+                    ? Math.floor(timeMins / 60) + 'h ' + (timeMins % 60) + 'm'
+                    : timeMins + 'm';
+
+                renderProgress({ interests, topicData, activity, xp, level, streak, quizzes, correct, totalQ, timeMins, username, accuracy });
+            } catch (error) {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            }
+        }
+
+        function renderProgress({ interests, topicData, activity, xp, level, streak, quizzes, correct, totalQ, timeMins, username, accuracy }) {
+            const TOPIC_CONFIG = {
+                'Puzzle': { icon: 'extension', color: '#ff8d8e' },
+                'Math': { icon: 'functions', color: '#ff8d8e' },
+                'Riddle': { icon: 'psychology', color: '#c9a1ff' },
+                'Memory': { icon: 'mindfulness', color: '#fe81a3' },
+                'Logic': { icon: 'account_tree', color: '#ff8d8e' },
+                'Lateral Thinking': { icon: 'lightbulb', color: '#c9a1ff' },
+            };
+
+            const topicContainer = document.getElementById('topic-bars');
+            const topicsToShow = interests.length > 0 ? interests : Object.keys(TOPIC_CONFIG);
+
+            if (topicsToShow.length === 0) {
+                topicContainer.innerHTML = '<p class="text-on-surface-variant text-sm">No quiz data yet. Play a quiz to see your topic performance!</p>';
+            } else {
+                topicContainer.innerHTML = '';
+                topicsToShow.forEach((topic, i) => {
+                    const cfg = TOPIC_CONFIG[topic] || { icon: 'star', color: '#ff8d8e' };
+                    const score = topicData[topic]?.accuracy || 0;
+                    const played = topicData[topic]?.played || 0;
+                    const row = document.createElement('div');
+                    row.innerHTML = `
+                        <div class="flex items-center justify-between mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm" style="color:${cfg.color}">${cfg.icon}</span>
+                                <span class="font-label text-sm font-semibold text-on-surface">${topic}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">${played} quiz${played !== 1 ? 'zes' : ''}</span>
+                                <span class="font-headline text-sm font-bold" style="color:${cfg.color}">${score}%</span>
+                            </div>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                            <div class="topic-bar h-full rounded-full" style="width: 0%; background: ${cfg.color}; box-shadow: 0 0 8px ${cfg.color}66;"></div>
+                        </div>
+                    `;
+                    topicContainer.appendChild(row);
+                    setTimeout(() => {
+                        row.querySelector('.topic-bar').style.width = `${score}%`;
+                    }, 300 + i * 100);
+                });
+            }
+
+            const activityGrid = document.getElementById('activity-grid');
+            activityGrid.innerHTML = '';
+            const maxActivity = Math.max(...activity, 1);
+            let activeDays = 0;
+            activity.forEach(count => {
+                const dot = document.createElement('div');
+                dot.className = 'h-8 rounded-lg flex items-center justify-center';
+                if (count === 0) {
+                    dot.classList.add('activity-dot-empty');
+                    dot.style.background = 'rgba(72,71,75,0.3)';
+                } else if (count < maxActivity / 2) {
+                    dot.style.background = 'rgba(255,141,142,0.3)';
+                    dot.style.boxShadow = '0 0 4px rgba(255,141,142,0.2)';
+                    activeDays++;
+                } else {
+                    dot.style.background = '#ff8d8e';
+                    dot.style.boxShadow = '0 0 8px rgba(255,141,142,0.5)';
+                    activeDays++;
+                }
+                if (count > 0) {
+                    dot.innerHTML = `<span class="font-headline text-[10px] font-bold text-on-primary-fixed">${count}</span>`;
+                }
+                activityGrid.appendChild(dot);
+            });
+            document.getElementById('active-days').textContent = `${activeDays} day${activeDays !== 1 ? 's' : ''} active`;
+
+            const badgesGrid = document.getElementById('badges-grid');
+            const ACHIEVEMENTS = [
+                { id: 'first_quiz', icon: '🎯', title: 'First Step', desc: 'Complete your first quiz', condition: quizzes >= 1 },
+                { id: 'streak_3', icon: '🔥', title: 'On Fire', desc: 'Get a 3-answer streak', condition: streak >= 3 },
+                { id: 'xp_100', icon: '⚡', title: 'Power Surge', desc: 'Earn 100 XP total', condition: xp >= 100 },
+                { id: 'accuracy_80', icon: '🎓', title: 'Sharp Mind', desc: 'Reach 80% accuracy', condition: accuracy >= 80 },
+                { id: 'quiz_5', icon: '🧠', title: 'Brain Trainer', desc: 'Complete 5 quizzes', condition: quizzes >= 5 },
+                { id: 'level_5', icon: '🏅', title: 'Apprentice', desc: 'Reach Level 5', condition: level >= 5 },
+                { id: 'streak_10', icon: '💥', title: 'Unstoppable', desc: 'Get a 10-answer streak', condition: streak >= 10 },
+                { id: 'xp_500', icon: '👑', title: 'Neural Sovereign', desc: 'Earn 500 XP total', condition: xp >= 500 },
+            ];
+            const earnedCount = ACHIEVEMENTS.filter(a => a.condition).length;
+            document.getElementById('badges-count').textContent = `${earnedCount} / ${ACHIEVEMENTS.length} earned`;
+            badgesGrid.innerHTML = '';
+            ACHIEVEMENTS.forEach(a => {
+                const card = document.createElement('div');
+                card.className = `rounded-xl p-4 flex items-center gap-3 ${a.condition ? 'badge-earned' : 'badge-locked'}`;
+                card.innerHTML = `
+                    <div class="text-2xl flex-shrink-0">${a.condition ? a.icon : '🔒'}</div>
+                    <div>
+                        <p class="font-headline text-sm font-bold ${a.condition ? 'text-on-surface' : 'text-on-surface-variant'}">${a.title}</p>
+                        <p class="font-label text-[10px] text-on-surface-variant mt-0.5">${a.desc}</p>
+                    </div>
+                `;
+                badgesGrid.appendChild(card);
+            });
+
+            const interestsList = document.getElementById('interests-list');
+            interestsList.innerHTML = interests.length ? interests.map(i => `<span class="interest-tag">${i}</span>`).join('') : '<span class="text-on-surface-variant text-sm">No interests selected</span>';
+        }
+
+        loadProgress();
+
+        // ── Topic Performance Bars ───────────────────────────────────────────────
+
+        // ── Topic Performance Bars ───────────────────────────────────────────────
+        const TOPIC_CONFIG = {
+            'Puzzle': { icon: 'extension', color: '#ff8d8e' },
+            'Math': { icon: 'functions', color: '#ff8d8e' },
+            'Riddle': { icon: 'psychology', color: '#c9a1ff' },
+            'Memory': { icon: 'mindfulness', color: '#fe81a3' },
+            'Logic': { icon: 'account_tree', color: '#ff8d8e' },
+            'Lateral Thinking': { icon: 'lightbulb', color: '#c9a1ff' },
+        };
+
+        const topicContainer = document.getElementById('topic-bars');
+
+        // Show topics the user selected, or all if none stored
+        const topicsToShow = interests.length > 0 ? interests : Object.keys(TOPIC_CONFIG);
+
+        if (topicsToShow.length === 0) {
+            topicContainer.innerHTML = '<p class="text-on-surface-variant text-sm">No quiz data yet. Play a quiz to see your topic performance!</p>';
+        } else {
+            topicsToShow.forEach((topic, i) => {
+                const cfg = TOPIC_CONFIG[topic] || { icon: 'star', color: '#ff8d8e' };
+                const score = topicData[topic] || 0;   // 0–100 accuracy %
+                const played = topicData[topic + '_played'] || 0;
+
+                const row = document.createElement('div');
+                row.innerHTML = `
+                <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm" style="color:${cfg.color}">${cfg.icon}</span>
+                        <span class="font-label text-sm font-semibold text-on-surface">${topic}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">${played} quiz${played !== 1 ? 'zes' : ''}</span>
+                        <span class="font-headline text-sm font-bold" style="color:${cfg.color}">${score}%</span>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                    <div class="topic-bar h-full rounded-full" style="width: 0%; background: ${cfg.color}; box-shadow: 0 0 8px ${cfg.color}66;"></div>
+                </div>
+            `;
+                topicContainer.appendChild(row);
+
+                // Animate bar with stagger
+                setTimeout(() => {
+                    row.querySelector('.topic-bar').style.width = score + '%';
+                }, 300 + i * 100);
+            });
+        }
+
+        // ── Weekly Activity Grid ─────────────────────────────────────────────────
+        const activityGrid = document.getElementById('activity-grid');
+        const maxActivity = Math.max(...activity, 1);
+        let activeDays = 0;
+
+        activity.forEach(count => {
+            const dot = document.createElement('div');
+            dot.className = 'h-8 rounded-lg flex items-center justify-center';
+
+            if (count === 0) {
+                dot.classList.add('activity-dot-empty');
+                dot.style.background = 'rgba(72,71,75,0.3)';
+            } else if (count < maxActivity / 2) {
+                dot.style.background = 'rgba(255,141,142,0.3)';
+                dot.style.boxShadow = '0 0 4px rgba(255,141,142,0.2)';
+                activeDays++;
+            } else {
+                dot.style.background = '#ff8d8e';
+                dot.style.boxShadow = '0 0 8px rgba(255,141,142,0.5)';
+                activeDays++;
+            }
+
+            // Show count if any
+            if (count > 0) {
+                dot.innerHTML = `<span class="font-headline text-[10px] font-bold text-on-primary-fixed">${count}</span>`;
+            }
+
+            activityGrid.appendChild(dot);
+        });
+
+        document.getElementById('active-days').textContent = `${activeDays} day${activeDays !== 1 ? 's' : ''} active`;
+
+        // ── Achievements ─────────────────────────────────────────────────────────
+        const ACHIEVEMENTS = [
+            { id: 'first_quiz', icon: '🎯', title: 'First Step', desc: 'Complete your first quiz', condition: quizzes >= 1 },
+            { id: 'streak_3', icon: '🔥', title: 'On Fire', desc: 'Get a 3-answer streak', condition: streak >= 3 },
+            { id: 'xp_100', icon: '⚡', title: 'Power Surge', desc: 'Earn 100 XP total', condition: xp >= 100 },
+            { id: 'accuracy_80', icon: '🎓', title: 'Sharp Mind', desc: 'Reach 80% accuracy', condition: accuracy >= 80 },
+            { id: 'quiz_5', icon: '🧠', title: 'Brain Trainer', desc: 'Complete 5 quizzes', condition: quizzes >= 5 },
+            { id: 'level_5', icon: '🏅', title: 'Apprentice', desc: 'Reach Level 5', condition: level >= 5 },
+            { id: 'streak_10', icon: '💥', title: 'Unstoppable', desc: 'Get a 10-answer streak', condition: streak >= 10 },
+            { id: 'xp_500', icon: '👑', title: 'Neural Sovereign', desc: 'Earn 500 XP total', condition: xp >= 500 },
+        ];
+
+        const badgesGrid = document.getElementById('badges-grid');
+        const earnedCount = ACHIEVEMENTS.filter(a => a.condition).length;
+        document.getElementById('badges-count').textContent = `${earnedCount} / ${ACHIEVEMENTS.length} earned`;
+
+        ACHIEVEMENTS.forEach(a => {
+            const card = document.createElement('div');
+            card.className = `rounded-xl p-4 flex items-center gap-3 ${a.condition ? 'badge-earned' : 'badge-locked'}`;
+            card.innerHTML = `
+            <div class="text-2xl flex-shrink-0">${a.condition ? a.icon : '🔒'}</div>
+            <div>
+                <p class="font-headline text-sm font-bold ${a.condition ? 'text-on-surface' : 'text-on-surface-variant'}">${a.title}</p>
+                <p class="font-label text-[10px] text-on-surface-variant mt-0.5">${a.desc}</p>
+            </div>
+        `;
+            badgesGrid.appendChild(card);
+        });
+
+        // ── Interests / Training Focus ───────────────────────────────────────────
+        const interestsList = document.getElementById('interests-list');
+        if (interests.length > 0) {
+            interests.forEach(interest => {
+                const cfg = TOPIC_CONFIG[interest] || { icon: 'star', color: '#ff8d8e' };
+                const tag = document.createElement('div');
+                tag.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest font-label';
+                tag.style.cssText = `background: ${cfg.color}18; border: 1px solid ${cfg.color}40; color: ${cfg.color};`;
+                tag.innerHTML = `<span class="material-symbols-outlined text-sm">${cfg.icon}</span>${interest}`;
+                interestsList.appendChild(tag);
+            });
+        } else {
+            interestsList.innerHTML = '<p class="text-on-surface-variant text-sm">No interests selected yet.</p>';
+        }
+    </script>
+
+</body>
+
+</html>

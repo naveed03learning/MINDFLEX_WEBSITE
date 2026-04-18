@@ -1,0 +1,228 @@
+﻿<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MindFlex - Login</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-container": "#4e000c",
+                        "surface-container": "#19191d",
+                        "outline": "#767578",
+                        "on-primary": "#640012",
+                        "primary-dim": "#de2b41",
+                        "secondary-fixed-dim": "#ffadc0",
+                        "on-tertiary-fixed": "#24004c",
+                        "on-background": "#fbf8fc",
+                        "secondary-fixed": "#ffc1ce",
+                        "surface-container-high": "#1f1f23",
+                        "secondary": "#fe81a3",
+                        "error-dim": "#d53d18",
+                        "tertiary": "#c9a1ff",
+                        "on-tertiary-fixed-variant": "#4c1d86",
+                        "on-error": "#450900",
+                        "primary": "#ff8d8e",
+                        "surface-container-highest": "#25252a",
+                        "tertiary-fixed-dim": "#bb8efa",
+                        "on-surface-variant": "#acaaae",
+                        "surface-container-lowest": "#000000",
+                        "surface": "#0e0e11",
+                        "on-primary-fixed": "#000000",
+                        "primary-fixed-dim": "#ff5963",
+                        "error-container": "#b92902",
+                        "on-surface": "#fbf8fc",
+                        "error": "#ff7351",
+                        "on-primary-fixed-variant": "#600011",
+                        "inverse-primary": "#be0c2e",
+                        "on-secondary-fixed": "#6a0930",
+                        "on-error-container": "#ffd2c8",
+                        "surface-dim": "#0e0e11",
+                        "inverse-on-surface": "#555458",
+                        "outline-variant": "#48474b",
+                        "inverse-surface": "#fbf8fc",
+                        "surface-variant": "#25252a",
+                        "surface-bright": "#2c2c30",
+                        "background": "#0e0e11",
+                        "primary-container": "#ff7579",
+                        "secondary-dim": "#f17798",
+                        "primary-fixed": "#ff7579",
+                        "surface-tint": "#ff8d8e",
+                        "on-tertiary-container": "#390072",
+                        "on-tertiary": "#45137f",
+                        "surface-container-low": "#131316",
+                        "secondary-container": "#832042",
+                        "on-secondary-fixed-variant": "#902b4c",
+                        "tertiary-dim": "#b588f4",
+                        "on-secondary-container": "#ffc1cd",
+                        "tertiary-container": "#be90fd",
+                        "on-secondary": "#5a0026",
+                        "tertiary-fixed": "#c79eff"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+
+    <!-- ✅ FIXED: removed the broken <script src="login.js"> block from head -->
+
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-input {
+            background: rgba(37, 37, 42, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .bg-neural-dark {
+            background-color: #0e0e11 !important;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-neural-dark text-on-surface font-body min-h-screen flex flex-col items-center justify-center p-6">
+
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-primary/10 blur-[120px]"></div>
+        <div class="absolute bottom-[-5%] left-[-5%] w-[400px] h-[400px] rounded-full bg-primary-dim/5 blur-[100px]">
+        </div>
+    </div>
+
+    <main class="relative z-10 w-full max-w-md flex flex-col items-center">
+        <div class="mb-12 text-center">
+            <h1 class="font-headline text-4xl font-bold tracking-widest text-on-surface uppercase mb-2">MINDFLEX</h1>
+            <p class="font-label text-primary tracking-[0.2em] text-xs font-semibold uppercase">The High-Performance
+                Sanctuary</p>
+        </div>
+
+        <div class="w-full space-y-8">
+            <div class="space-y-6">
+
+                <!-- Username Field -->
+                <div class="relative group">
+                    <label
+                        class="block font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2 ml-4">Identification</label>
+                    <div
+                        class="glass-input rounded-xl flex items-center px-5 py-4 transition-all duration-300 group-focus-within:ring-2 group-focus-within:ring-primary/30 group-focus-within:bg-surface-container-highest">
+                        <span class="material-symbols-outlined text-outline mr-4">person</span>
+                        <input
+                            class="bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline w-full font-body text-base"
+                            placeholder="Username" type="text" />
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div class="relative group">
+                    <label
+                        class="block font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2 ml-4">Security
+                        Key</label>
+                    <div
+                        class="glass-input rounded-xl flex items-center px-5 py-4 transition-all duration-300 group-focus-within:ring-2 group-focus-within:ring-primary/30 group-focus-within:bg-surface-container-highest">
+                        <span class="material-symbols-outlined text-outline mr-4">lock</span>
+                        <input
+                            class="bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline w-full font-body text-base"
+                            placeholder="Password" type="password" />
+                        <span
+                            class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">visibility</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="space-y-6">
+
+                <!-- ✅ FIXED: removed '...' dots, kept full proper Tailwind classes -->
+                <button id="authenticate-btn"
+                    class="w-full py-5 rounded-xl bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed font-headline font-bold text-lg tracking-wider shadow-[0px_24px_48px_rgba(222,43,65,0.25)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 uppercase">
+                    <a href="{{url_for('\')}}" class="text-inherit no-underline">Authenticate</a>
+                </button>
+
+                <div class="flex justify-between items-center px-2">
+                    <a class="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors"
+                        href="#">Forgot Password?</a>
+                    <div class="h-1 w-1 rounded-full bg-outline-variant"></div>
+                    <a class="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors"
+                        href="register.html">Sign Up</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="mt-20 flex flex-col items-center space-y-4">
+            <div class="flex space-x-8 opacity-40">
+                <div
+                    class="w-12 h-12 rounded-full glass-input flex items-center justify-center hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="material-symbols-outlined text-on-surface text-xl">fingerprint</span>
+                </div>
+                <div
+                    class="w-12 h-12 rounded-full glass-input flex items-center justify-center hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="material-symbols-outlined text-on-surface text-xl">face</span>
+                </div>
+            </div>
+            <p class="font-label text-[10px] text-outline uppercase tracking-[0.3em]">Neural Link Protocol v2.4</p>
+        </div>
+    </main>
+
+  
+
+    <!-- ✅ Backend login script -->
+    <script>
+        async function authenticate() {
+            const username = document.querySelector('input[type="text"]').value.trim();
+            const password = document.querySelector('input[type="password"]').value.trim();
+            if (!username || !password) {
+                alert('Please enter your username and password.');
+                return;
+            }
+
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                alert(data.error || 'Login failed. Please try again.');
+                return;
+            }
+
+            localStorage.setItem('mf_user', data.user.username);
+            localStorage.setItem('mf_uid', data.user.id);
+            localStorage.setItem('mf_xp', data.user.xp);
+            localStorage.setItem('mf_level', data.user.level);
+            localStorage.setItem('mf_streak', data.user.streak);
+            localStorage.setItem('mf_joined', data.user.joined_at);
+            localStorage.setItem('mf_interests', JSON.stringify(data.user.interests || []));
+            window.location.href = 'interest.html';
+        }
+
+        document.getElementById('authenticate-btn').addEventListener('click', authenticate);
+    </script>
+
+</body>
+
+</html>
